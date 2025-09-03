@@ -2,7 +2,9 @@
   <div class="header">
     <div class="r-content">
       <el-dropdown>
-        <span class="el-dropdown-link"> name </span>
+        <span class="el-dropdown-link">
+          {{ userStore.userInfo.user.username }}</span
+        >
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item>退出</el-dropdown-item>
@@ -12,7 +14,10 @@
     </div>
   </div>
 </template>
-<script></script>
+<script setup>
+import { useUserStore } from "@/store/User";
+const userStore = useUserStore();
+</script>
 <style scoped lang="less">
 .header {
   .r-content {

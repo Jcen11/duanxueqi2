@@ -4,7 +4,7 @@
       <h1 class="title">家庭收支管理系统</h1>
       <el-form-item>
         <el-input
-          v-model="LoginForm.username"
+          v-model="LoginForm.phone"
           type="text"
           autocomplete="off"
           placeholder="请输入账号"
@@ -19,7 +19,7 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary"> 登录 </el-button>
+        <el-button type="primary" @click="handleLogin"> 登录 </el-button>
         <el-button type="default"> 注册 </el-button>
       </el-form-item>
     </el-form>
@@ -28,11 +28,40 @@
 
 <script setup>
 import { reactive, ref } from "vue";
-
+import { ElMessage } from "element-plus";
+import { Login, getUserInfo } from "@/api/Login";
+import { useRouter } from "vue-router";
+import { useUserStore } from "@/store/User";
+const userStore = useUserStore();
+const router = useRouter();
 const LoginForm = reactive({
-  username: "",
+  phone: "",
   password: "",
 });
+
+const handleLogin = async () => {
+  try {
+    let res = await Login(LoginForm);
+    res = res.results;
+    if (res) {
+      localStorage.setItem("token", res.token);
+      const userRes = await getUserInfo(LoginForm.username);
+      if (userRes) {
+        userStore.userInfo = userRes.result;
+        ElMessage.success("登录成功");
+
+        router.push("/main");
+      } else {
+        ElMessage.error("获取用户信息失败");
+      }
+    } else {
+      ElMessage.error(res.msg || "登录失败");
+    }
+  } catch (err) {
+    console.error("登录出错:", err);
+    ElMessage.error("服务器异常");
+  }
+};
 </script>
 <style lang="less">
 .container {

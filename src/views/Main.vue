@@ -6,7 +6,7 @@
         <el-header style="height: 50px; background-color: #434950">
           <CommonHeader />
         </el-header>
-        <el-main>Main</el-main>
+        <el-main style="background-color: aliceblue"><User /></el-main>
       </el-container>
     </el-container>
   </div>
@@ -14,6 +14,7 @@
 <script setup>
 import CommonAside from "@/components/CommonAside.vue";
 import CommonHeader from "@/components/CommonHeader.vue";
+import User from "@/views/User.vue";
 </script>
 <style lang="less">
 .container {
