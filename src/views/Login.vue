@@ -45,7 +45,8 @@ const handleLogin = async () => {
     res = res.results;
     if (res) {
       localStorage.setItem("token", res.token);
-      const userRes = await getUserInfo(LoginForm.username);
+      localStorage.setItem("userPhone", LoginForm.phone);
+      const userRes = await getUserInfo(LoginForm.phone);
       if (userRes) {
         userStore.userInfo = userRes.result;
         ElMessage.success("登录成功");

@@ -26,8 +26,34 @@
   </div>
 </template>
 <script setup>
+import { onMounted } from "vue";
 import { useUserStore } from "@/store/User";
+import { getUserInfo } from "@/api/Login";
+
 const userStore = useUserStore();
+
+onMounted(async () => {
+  // 如果用户信息不存在，尝试从localStorage获取token并重新获取用户信息
+  if (!userStore.userInfo.user) {
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        // 这里需要根据实际情况获取用户手机号，可能需要从token中解析或存储
+        // 暂时使用一个默认值，实际项目中应该从token或其他地方获取
+        const phone = localStorage.getItem("userPhone") || "";
+        if (phone) {
+          const userRes = await getUserInfo(phone);
+          if (userRes && userRes.result) {
+            userStore.userInfo = userRes.result;
+          }
+        }
+      } catch (error) {
+        console.error("获取用户信息失败:", error);
+      }
+    }
+  }
+});
+
 console.log(userStore.userInfo);
 </script>
 
