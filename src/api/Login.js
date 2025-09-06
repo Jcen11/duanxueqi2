@@ -6,6 +6,13 @@ export function Login(data) {
         data
     })
 }
+export function Register(data) {
+    return request({
+        url: '/auth/register',
+        method: 'post',
+        data
+    })
+}
 
 export function getUserInfo(phone) {
     return request({

@@ -11,7 +11,17 @@ const routes = [
     },
     {
         path: '/main',
-        component: () => import('@/views/main.vue')
+        component: () => import('@/views/main.vue'),
+        children: [
+            {
+                path: '/financial',
+                component: () => import('@/views/Financial.vue')
+            },
+            {
+                path: '/family',
+                component: () => import('@/views/user.vue')
+            }
+        ]
 
     }
 ]

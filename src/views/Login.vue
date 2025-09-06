@@ -63,7 +63,7 @@ const handleLogin = async () => {
   }
 };
 </script>
-<style lang="less">
+<style lang="less" scoped>
 .container {
   background-image: url("https://images.unsplash.com/photo-1755918910053-ece89a99661b?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw0Nnx8fGVufDB8fHx8fA%3D%3D");
   background-size: cover;
@@ -89,9 +89,10 @@ const handleLogin = async () => {
     :deep(.el-form-item__content) {
       justify-content: center;
       margin-top: 5px;
+      justify-content: space-between;
       .el-button {
         justify-content: center;
-        width: 100%;
+        width: 48%;
       }
     }
   }
